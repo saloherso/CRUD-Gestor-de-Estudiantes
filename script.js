@@ -1,4 +1,3 @@
-// Objeto curso con CRUD
 let curso = {
   nombre: "curso A",
   estudiantes: [],
@@ -15,7 +14,7 @@ let curso = {
     return estudiante;
   },
 
- // Leer
+  // Leer
   mostrarEstudiantes() {
     let lista = document.getElementById("listaEstudiantes");
     lista.innerHTML = "";
@@ -35,7 +34,8 @@ let curso = {
     document.getElementById("promedio").innerText =
       "Promedio del curso: " + this.calcularPromedio();
   },
-// Actualizar
+
+  // Actualizar
   actualizarEstudiante(id, nuevoNombre, nuevaNota) {
     let estudiante = this.estudiantes.find(est => est.id === id);
     if (estudiante) {
@@ -45,11 +45,15 @@ let curso = {
     }
   },
 
-  // Eliminar
+  // Eliminar (CORREGIDO)
   eliminarEstudiante(id) {
     let index = this.estudiantes.findIndex(est => est.id === id);
     if (index !== -1) {
       this.estudiantes.splice(index, 1);
+      // Reasignar IDs después de eliminar
+      this.estudiantes.forEach((est, idx) => {
+        est.id = idx + 1;
+      });
       this.mostrarEstudiantes();
     }
   },
@@ -61,6 +65,7 @@ let curso = {
     return (suma / this.estudiantes.length).toFixed(2);
   }
 };
+
 // Eventos
 document.getElementById("formEstudiante").addEventListener("submit", function(e) {
   e.preventDefault();
