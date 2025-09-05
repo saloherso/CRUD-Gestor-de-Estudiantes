@@ -21,9 +21,20 @@ h1, h2, h3 {
 }
 form {
   display: flex;
+  flex-direction: column ;
   gap: 10px;
-  margin-bottom: 30px;
+  margin-bottom: 2rem;
+  padding: 0 10px;
 }
+
+input,
+button{
+  width: 100%;
+  max-width: 400px; /* 👈 nunca serán más anchos que esto */
+  margin: 0 auto;   /* 👈 centrado dentro del contenedor */
+}
+
+
 
 input {
   flex: 1;
@@ -77,4 +88,15 @@ li span {
 .actions .delete {
   background: #dc3545;
   color: white;
+}
+
+@media (max-width: 600px) {
+  form {
+    flex-direction: column;  /*  en móviles se apilan */
+  }
+
+  input,
+  button {
+    width: 100%;  /*  ocupan todo el ancho disponible */
+  }
 }
